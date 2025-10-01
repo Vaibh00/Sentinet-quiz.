@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentient Quiz - James William</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      text-align: center;
+      background: white;
+    }
+    header {
+      background: red;
+      padding: 20px;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .skyblue {
+      background: skyblue;
+      padding: 20px;
+    }
+    .green {
+      background: green;
+      padding: 20px;
+      color: white;
+    }
+    footer {
+      background: yellow;
+      padding: 10px;
+      font-weight: bold;
+    }
+    .quiz-container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .question {
+      font-size: 18px;
+      margin: 20px 0 10px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #333;
+      color: white;
+    }
+    button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://www.sentient.xyz/favicon.ico" alt="Sentient Logo" style="height:40px; vertical-align: middle;">
+  Sentient Quiz
+</header>
+
+<div class="skyblue">
+  <h2>Welcome to Sentient</h2>
+  <p>Created by James William</p>
+  <p>
+    <a href="https://x.com/Gmsniper6" target="_blank">Twitter (X)</a> | 
+    <a href="https://discord.com/users/jackcm_wsw3" target="_blank">Discord</a>
+  </p>
+</div>
+
+<div class="green">
+  <div class="quiz-container" id="quiz">
+    <h3>Sentient Knowledge Quiz</h3>
+    <div id="quiz-content"></div>
+    <button onclick="submitQuiz()">Submit Quiz</button>
+    <h3 id="result"></h3>
+  </div>
+</div>
+
+<footer>
+  © 2025 James William | Sentient Quiz
+</footer>
+
+<script>
+const quizData = [
+  {
+    question: "1. What is Sentient mainly about?",
+    options: ["AI & Future", "Sports", "Cooking", "Travel"],
+    answer: 0
+  },
+  {
+    question: "2. Who created this quiz website?",
+    options: ["Elon Musk", "James William", "Bill Gates", "Satoshi"],
+    answer: 1
+  },
+  {
+    question: "3. What does Sentient focus on?",
+    options: ["AI Agents", "Cars", "Movies", "Fashion"],
+    answer: 0
+  },
+  {
+    question: "4. How many points per correct answer?",
+    options: ["5", "10", "15", "20"],
+    answer: 1
+  },
+  {
+    question: "5. Which color is at the top of this website?",
+    options: ["Red", "Blue", "Green", "Yellow"],
+    answer: 0
+  },
+  {
+    question: "6. Sentient’s official website?",
+    options: ["sentient.org", "sentient.com", "sentient.xyz", "sentient.net"],
+    answer: 2
+  },
+  {
+    question: "7. What is the bottom color of this site?",
+    options: ["Green", "Sky Blue", "Yellow", "White"],
+    answer: 2
+  },
+  {
+    question: "8. Which platform is James William on?",
+    options: ["Facebook", "Twitter (X)", "LinkedIn", "Reddit"],
+    answer: 1
+  },
+  {
+    question: "9. How many total quiz questions are here?",
+    options: ["5", "8", "10", "12"],
+    answer: 2
+  },
+  {
+    question: "10. What is the reward for correct answer?",
+    options: ["2 Points", "5 Points", "10 Points", "20 Points"],
+    answer: 2
+  }
+];
+
+const quizContent = document.getElementById("quiz-content");
+quizData.forEach((q, i) => {
+  const div = document.createElement("div");
+  div.classList.add("question");
+  div.innerHTML = `
+    <p>${q.question}</p>
+    ${q.options.map((opt, j) =>
+      `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label><br>`).join("")}
+  `;
+  quizContent.appendChild(div);
+});
+
+function submitQuiz() {
+  let score = 0;
+  quizData.forEach((q, i) => {
+    const answer = document.querySelector(`input[name="q${i}"]:checked`);
+    if (answer && parseInt(answer.value) === q.answer) {
+      score += 10;
+    }
+  });
+  document.getElementById("result").innerText = "Your Score: " + score + " / 100";
+}
+</script>
+
+</body>
+</html>
